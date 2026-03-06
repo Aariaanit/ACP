@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays Example</title>
+</head>
+<body>
+
+<h1>Arrays</h1>
+
+<h2>Shembull 1</h2>
+<p id="arrayOutput"></p>
+<script>
+    let firstName = "Arianit";
+                // 0    1   2   3
+    let numbers = [10, 20, 30, 40];
+    document.write("Numrat në array: " + numbers);
+    
+    document.write("<br>Numri i parë në array: " + numbers[0]); //10
+    document.write("<br>Numri i fundit në array: " + numbers[numbers.length-1]); //40
+
+    document.write("<br>Numri i elementeve në array: " + numbers.length);
+
+    let text = "";
+    for (let i = 0; i < numbers.length; i++) {
+        text += numbers[i] + " ";
+    }
+    document.getElementById("arrayOutput").innerHTML =
+        text;
+</script>
+<h2>Shembull 2</h2>
+<p id="averageOutput"></p>
+
+<script>
+    let grades = [7, 8, 9, 10, 6];
+    let total = 0;
+
+    for (let i = 0; i < grades.length; i++) {
+        total += grades[i];
+    }
+
+    let average = total / grades.length;
+
+    document.getElementById("averageOutput").innerHTML =
+        "Mesatarja: " + average.toFixed(2);
+</script>
+
+
+<h2>Shembull 3</h2>
+<p id="maxArrayOutput"></p>
+
+<script>
+    let values = [3, 15, 8, 21, 6];
+    let max = values[0];
+
+    for (let i = 1; i < values.length; i++) {
+        if (values[i] > max) {
+            max = values[i];
+        }
+    }
+
+    document.getElementById("maxArrayOutput").innerHTML =
+        "Numri më i madh është: " + max;
+</script>
+
+</body>
+</html>

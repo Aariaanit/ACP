@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Objects</title>
+</head>
+<body>
+    <h1>JavaScript Objects</h1>
+    <button onclick="showUser()">Shfaq User</button>
+    <button onclick="increaseAge()">Rrit Moshen</button>
+    <button onclick="showProduct()">Shfaq Produkt</button>
+    <div id="output"></div>
+    <script>
+        // OBJECT 1 – Basic Object
+        const user = {
+            name: "Ardit",
+            age: 22,
+            city: "Prishtine"
+        };
+        document.write("Emri eshte: "+user.name);
+        function showUser() {
+            document.getElementById("output").innerHTML =
+                "Emri: " + user.name + "<br>" +
+                "Mosha: " + user.age + "<br>" +
+                "Qyteti: " + user.city;
+        }
+
+
+        function increaseAge() {
+            user.age++;
+            showUser();
+        }
+
+        // =========================
+        // OBJECT 2 – Me Method
+        // =========================
+        const calculator = {
+            add(a, b) {
+                return a + b;
+            },
+            multiply(a, b) {
+                return a * b;
+            }
+        };
+        document.write("<br>");
+        document.write("Add: " + calculator.add(5, 3) + "<br>");
+        document.write("Multiply: " + calculator.multiply(4, 2) + "<br>");
+
+
+
+        
+        // =========================
+        // OBJECT 3 – Nested Object
+        // =========================
+        const product = {
+            title: "Laptop",
+            price: 900,
+            details: {
+                brand: "Dell",
+                ram: "16GB"
+            }
+        };
+
+        function showProduct() {
+            document.getElementById("output").innerHTML =
+                "Produkti: " + product.title + "<br>" +
+                "Cmimi: " + product.price + "€<br>" +
+                "Brendi: " + product.details.brand + "<br>" +
+                "RAM: " + product.details.ram;
+        }
+
+        // =========================
+        // Loop Through Object
+        // =========================
+        for (let key in user) {
+            console.log(key + ": " + user[key]);
+        }
+
+    </script>
+
+</body>
+</html>

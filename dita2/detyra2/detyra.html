@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Shembull – Kontroll nëse numri është çift</h2>
+    <p id="evenOutput"></p>
+
+    <script>
+        function eshteCift(num) {
+            if (num % 2 === 0) {
+                return "Numri është çift";
+            } else {
+                return "Numri është tek";
+            }
+        }
+
+        document.getElementById("evenOutput").innerHTML =
+            eshteCift(7);
+    </script>
+
+    <h2>Shembull më i avancuar – Gjetja e maksimumit</h2>
+<p id="maxOutput"></p>
+
+<script>
+    function maksimumi(a, b) {
+        if (a > b) {
+            return a;
+        } else {
+            return b;
+        }
+    }
+
+    document.getElementById("maxOutput").innerHTML =
+        "Maksimumi mes 15 dhe 9 është: " + maksimumi(15, 9);
+</script>
+
+</body>
+</html>

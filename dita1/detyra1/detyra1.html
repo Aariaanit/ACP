@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <title>Detyra BMI</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #2a5298;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .category {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .normal { background: #d4edda; color: #155724; }
+    .under { background: #fff3cd; color: #856404; }
+    .over { background: #ffeeba; color: #856404; }
+    .obese { background: #f8d7da; color: #721c24; }
+    .error { background: #f8d7da; color: #721c24; }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Llogaritja e BMI</h1>
+  <div id="output" class="result"></div>
+  <div id="category" class="category"></div>
+</div>
+
+<script>
+
+  // Marrja e të dhënave nga përdoruesi
+  let weight = Number(prompt("Shkruaj peshën në kilogram (p.sh 70):"));
+  let height = Number(prompt("Shkruaj gjatësinë në metra (p.sh 1.75):"));
+
+  let output = document.getElementById("output");
+  let category = document.getElementById("category");
+
+  // Kontroll bazik
+  if (weight <= 0 || height <= 0 || isNaN(weight) || isNaN(height)) {
+      output.innerHTML = "Të dhëna jo valide!";
+      category.innerHTML = "Ju lutem vendos vlera pozitive numerike.";
+      category.classList.add("error");
+  } 
+  else {
+
+      let bmi = weight / (height * height);
+
+      output.innerHTML = "BMI: " + bmi.toFixed(2);
+
+      if (bmi < 18.5) {
+          category.innerHTML = "Nën peshë";
+          category.classList.add("under");
+      } 
+      else if (bmi >= 18.5 && bmi < 25) {
+          category.innerHTML = "Peshë normale";
+          category.classList.add("normal");
+      } 
+      else if (bmi >= 25 && bmi < 30) {
+          category.innerHTML = "Mbipeshë";
+          category.classList.add("over");
+      } 
+      else {
+          category.innerHTML = "Obez";
+          category.classList.add("obese");
+      }
+  }
+
+</script>
+
+</body>
+</html>
